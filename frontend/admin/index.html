@@ -1,34 +1,41 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>宏伟宝库 · 管理端</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     /* ══════════════════════════════════════════
-       Design Tokens — Dark Theme (default)
+       Swiss International Style — Light Theme (default)
        ══════════════════════════════════════════ */
-    :root {
-      --bg-deepest: #151310;
-      --bg-deep: #1c1a16;
-      --bg-surface: #24211c;
-      --bg-elevated: #2d2922;
-      --bg-highlight: #37312a;
-      --bg-input: #1d1a16;
+    :root,
+    [data-theme="light"] {
+      --bg-deepest: #ffffff;
+      --bg-deep: #f7f7f7;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f2f2f2;
+      --bg-highlight: #eaeaea;
+      --bg-input: #ffffff;
 
-      --gold: #b89342;
-      --gold-light: #c9a54e;
-      --gold-bright: #ddc078;
-      --gold-dim: #6b5a32;
-      --gold-dark: #3d3018;
+      --accent: #e1251b;
+      --accent-soft: rgba(225, 37, 27, 0.08);
+      --rule: #d9d9d9;
+      --rule-strong: #0d0d0d;
+      --border: #d9d9d9;
 
-      --crimson: #843434;
-      --crimson-light: #a84444;
-      --danger: #b84040;
-      --danger-hover: #d45050;
+      --gold: #e1251b;
+      --gold-light: #e1251b;
+      --gold-bright: #ffffff;
+      --gold-dim: #737373;
+      --gold-dark: #0d0d0d;
+
+      --crimson: #e1251b;
+      --crimson-light: #e1251b;
+      --danger: #d92d20;
+      --danger-hover: #b42318;
       --review-red: #963b49;
       --review-red-border: #bc6470;
       --review-yellow: #b58b2d;
@@ -36,74 +43,81 @@
       --review-green: #397a52;
       --review-green-border: #5b9c71;
 
-      --text-primary: #cec4b0;
-      --text-secondary: #a29684;
-      --text-muted: #969080;
-      --text-dim: #716856;
+      --text-primary: #0d0d0d;
+      --text-secondary: #4a4a4a;
+      --text-muted: #737373;
+      --text-dim: #8a8a8a;
 
-      --border-subtle: rgba(255,255,255,0.04);
-      --border-input: rgba(255,255,255,0.06);
-      --border-hover: rgba(255,255,255,0.08);
-      --border-medium: rgba(255,255,255,0.12);
-      --border-gold: rgba(184,147,66,0.1);
-      --border-gold-strong: rgba(184,147,66,0.15);
-      --border-danger: rgba(184,64,64,0.2);
-      --overlay-bg: rgba(0,0,0,0.55);
-      --divider: rgba(255,255,255,0.05);
+      --border-subtle: #e5e5e5;
+      --border-input: #cccccc;
+      --border-hover: #0d0d0d;
+      --border-medium: #bdbdbd;
+      --border-gold: #0d0d0d;
+      --border-gold-strong: #0d0d0d;
+      --border-danger: rgba(217, 45, 32, 0.35);
+      --overlay-bg: rgba(13, 13, 13, 0.45);
+      --divider: #e2e2e2;
 
-      --font-display: 'Cinzel', 'Noto Serif SC', 'Source Han Serif SC', serif;
-      --font-body: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', system-ui, sans-serif;
+      --font-display: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+      --font-body: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-      --radius-sm: 3px;
-      --radius-md: 6px;
-      --radius-lg: 10px;
+      --radius-sm: 0px;
+      --radius-md: 0px;
+      --radius-lg: 0px;
 
-      --transition-fast: 0.15s ease;
-      --transition-base: 0.25s ease;
+      --transition-fast: 0.12s ease;
+      --transition-base: 0.2s ease;
     }
 
     /* ══════════════════════════════════════════
-       Light Theme
+       Swiss International Style — Dark Theme
        ══════════════════════════════════════════ */
-    [data-theme="light"] {
-      --bg-deepest: #e5e0d7;
-      --bg-deep: #dbd5ca;
-      --bg-surface: #ece7dc;
-      --bg-elevated: #e3ded4;
-      --bg-highlight: #dad4c8;
-      --bg-input: #e2ddd2;
+    [data-theme="dark"] {
+      --bg-deepest: #0b0b0c;
+      --bg-deep: #141416;
+      --bg-surface: #0b0b0c;
+      --bg-elevated: #1a1a1e;
+      --bg-highlight: #242429;
+      --bg-input: #141416;
 
-      --gold: #9a6e22;
-      --gold-light: #b08028;
-      --gold-bright: #c09030;
-      --gold-dim: #8a6e30;
-      --gold-dark: #ddd0a8;
+      --accent: #ff3b30;
+      --accent-soft: rgba(255, 59, 48, 0.14);
+      --rule: #26262b;
+      --rule-strong: #f5f5f5;
+      --border: #26262b;
 
-      --crimson: #8a3030;
-      --crimson-light: #a04040;
-      --danger: #b04040;
-      --danger-hover: #c85050;
-      --review-red: #a84a55;
-      --review-red-border: #c66e78;
-      --review-yellow: #b58a24;
-      --review-yellow-border: #c9a34d;
-      --review-green: #3f8057;
-      --review-green-border: #619875;
+      --gold: #ff3b30;
+      --gold-light: #ff3b30;
+      --gold-bright: #0b0b0c;
+      --gold-dim: #8a8a92;
+      --gold-dark: #f5f5f5;
 
-      --text-primary: #3c3020;
-      --text-secondary: #5a4a32;
-      --text-muted: #726452;
-      --text-dim: #8c7a64;
+      --crimson: #ff3b30;
+      --crimson-light: #ff564d;
+      --danger: #ff453a;
+      --danger-hover: #ff6961;
+      --review-red: #963b49;
+      --review-red-border: #bc6470;
+      --review-yellow: #b58b2d;
+      --review-yellow-border: #d0aa55;
+      --review-green: #397a52;
+      --review-green-border: #5b9c71;
 
-      --border-subtle: rgba(0,0,0,0.06);
-      --border-input: rgba(0,0,0,0.10);
-      --border-hover: rgba(0,0,0,0.12);
-      --border-medium: rgba(0,0,0,0.15);
-      --border-gold: rgba(154,110,34,0.12);
-      --border-gold-strong: rgba(154,110,34,0.2);
-      --border-danger: rgba(180,60,60,0.2);
-      --overlay-bg: rgba(0,0,0,0.2);
-      --divider: rgba(0,0,0,0.08);
+      --text-primary: #f5f5f5;
+      --text-secondary: #b0b0b6;
+      --text-muted: #82828a;
+      --text-dim: #686870;
+
+      --border-subtle: #1f1f24;
+      --border-input: #34343b;
+      --border-hover: #f5f5f5;
+      --border-medium: #3e3e46;
+      --border-gold: #f5f5f5;
+      --border-gold-strong: #f5f5f5;
+      --border-danger: rgba(255, 69, 58, 0.35);
+      --overlay-bg: rgba(0, 0, 0, 0.72);
+      --divider: #26262b;
     }
 
     /* ══════════════════════════════════════════
@@ -120,15 +134,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0;
-      pointer-events: none;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      transition: opacity 0.5s ease;
-    }
-    [data-theme="light"] body::before { opacity: 0.018; }
+    body::before { display: none; }
 
     /* ══════════════════════════════════════════
        Login Screen
@@ -759,7 +765,7 @@
         <input type="file" id="importFile" accept=".json" style="display:none">
         <button class="btn btn--gold" id="newEntryBtn">+ 新建条目</button>
         <button class="btn btn--ghost" id="logoutBtn">退出</button>
-        <button class="theme-toggle" id="themeToggle" aria-label="切换亮色/暗色主题" title="切换主题">&#9788;</button>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换亮色/暗色主题" title="切换主题">&#9790;</button>
       </div>
     </header>
 
@@ -876,7 +882,7 @@
     }
     (function initTheme() {
       const saved = getSavedTheme();
-      if (saved) applyTheme(saved);
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
       document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
     })();
 

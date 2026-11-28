@@ -502,15 +502,15 @@ test('daily rotation uses Beijing midnight, stable candidates and independent se
   assert.equal(order.dayKey('2026-09-17T15:59:59Z'), '2026-09-17');
   assert.equal(order.dayKey('2026-09-17T16:00:00Z'), '2026-09-18');
   const items = Array.from({ length: 40 }, (_, i) => ({ id: `dhm_${i}`, recommendValue: i < 20 ? 1 : 0, likeCount: 10 }));
-  const config = { EDITOR_PICK_COUNT: 8, POPULAR_PICK_COUNT: 4, POPULAR_LIKE_THRESHOLD: 5 };
+  const config = { EDITOR_PICK_COUNT: 4, POPULAR_PICK_COUNT: 8, POPULAR_LIKE_THRESHOLD: 5 };
   const before = JSON.stringify(items);
   const today = order.highlights(items, '2026-09-17', config);
   assert.deepEqual(order.highlights(items.slice().reverse(), '2026-09-17', config), today);
   assert.notDeepEqual(order.highlights(items, '2026-09-18', config), today);
-  assert.equal(today.editor.length, 8);
-  assert.equal(today.popular.length, 4);
+  assert.equal(today.editor.length, 4);
+  assert.equal(today.popular.length, 8);
   assert.ok(today.editor.every(e => e.recommendValue > 0));
-  assert.ok(today.popular.every(e => e.likeCount >= 5 && !today.editor.some(x => x.id === e.id)));
+  assert.ok(today.popular.every(e => !(e.recommendValue > 0) && e.likeCount >= 5 && !today.editor.some(x => x.id === e.id)));
   const exposed = new Set();
   for (let day = 1; day <= 28; day++) {
     order.highlights(items, `2026-09-${String(day).padStart(2, '0')}`, config).editor.forEach(e => exposed.add(e.id));

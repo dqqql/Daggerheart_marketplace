@@ -41,9 +41,8 @@
   function highlights(items, day, config) {
     var editor = daily(items.filter(function (entry) { return entry.recommendValue > 0; }), day, 'editor')
       .slice(0, config.EDITOR_PICK_COUNT);
-    var editorIds = new Set(editor.map(function (entry) { return entry.id; }));
     var popular = daily(items.filter(function (entry) {
-      return !editorIds.has(entry.id) && entry.likeCount >= config.POPULAR_LIKE_THRESHOLD;
+      return !(entry.recommendValue > 0) && entry.likeCount >= config.POPULAR_LIKE_THRESHOLD;
     }), day, 'popular').slice(0, config.POPULAR_PICK_COUNT);
     return { editor: editor, popular: popular };
   }
