@@ -189,6 +189,11 @@
       min-width: 0;
     }
     .hero-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 32px;
       font-family: var(--font-display);
       font-size: clamp(36px, 5vw, 64px);
       font-weight: 900;
@@ -197,14 +202,15 @@
       line-height: 1;
     }
     .hero-title em {
-      display: block;
-      font-style: normal;
+      margin-left: auto;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
       font-weight: 500;
-      font-size: 0.34em;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-top: 10px;
+      font-size: clamp(26px, 4vw, 52px);
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      line-height: 1.1;
     }
     /* ══════════════════════════════════════════
        Toolbar (Frozen / Sticky Swiss Utility Bar)
@@ -236,14 +242,19 @@
       background: transparent;
       border: none;
       border-radius: 0;
-      padding: 0 36px 0 4px;
+      padding: 0 36px 0 12px;
       font-family: var(--font-body);
       font-size: 14px;
       color: var(--text-primary);
       outline: none;
     }
     .search-input::placeholder { color: var(--text-dim); }
-    .search-input:focus { background: var(--bg-deep); padding-left: 12px; }
+    .search-box:focus-within {
+      box-shadow: inset 0 0 0 2px var(--accent);
+      background: var(--bg-deep);
+    }
+    .search-input:focus-visible { outline: none; }
+    .search-input:focus { background: transparent; }
     .search-clear {
       position: absolute;
       right: 8px;
@@ -961,19 +972,6 @@
     .state-text { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
     .state-hint { font-size: 13px; color: var(--text-muted); }
 
-    .results-count {
-      margin-top: 22px;
-      margin-bottom: 6px;
-      font-size: 12px;
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-      letter-spacing: 0.04em;
-      text-align: left;
-      opacity: 0;
-      transition: opacity var(--transition-base);
-    }
-    .results-count.visible { opacity: 1; }
-
     /* ══════════════════════════════════════════
        Footer
        ══════════════════════════════════════════ */
@@ -1190,7 +1188,6 @@
       #submissionNoticeDialog .submission-notice-footer { padding: 12px 16px; }
       #submissionNoticeDialog .submission-notice-actions { width: 100%; }
       #submissionNoticeDialog .submission-notice-actions .btn { flex: 1; }
-      .results-count { margin-top: 14px; }
     }
 
     /* ══════════════════════════════════════════
@@ -1582,7 +1579,6 @@
 
     <nav class="section-nav" id="sectionNav" style="display:none"></nav>
 
-    <div class="results-count" id="resultsCount" aria-live="polite"></div>
     <div class="card-grid" id="cardGrid" role="list" aria-busy="true">
       <div class="section-header" aria-hidden="true"><span class="skeleton-block skeleton-section-title"></span></div>
       <div class="card skeleton-card" aria-hidden="true"><div class="skeleton-block skeleton-cover"></div><div class="skeleton-body"><div class="skeleton-block skeleton-line skeleton-line--title"></div><div class="skeleton-block skeleton-line skeleton-line--meta"></div><div class="skeleton-block skeleton-line skeleton-line--tag"></div></div></div>
@@ -1839,7 +1835,6 @@
       filterCount: $('#filterCount'),
       activeFilters: $('#activeFilters'),
       cardGrid: $('#cardGrid'),
-      resultsCount: $('#resultsCount'),
       sectionNav: $('#sectionNav'),
       loadingState: $('#loadingState'),
       emptyState: $('#emptyState'),
@@ -2043,15 +2038,6 @@
       const filtered = window.CatalogOrder.entries(getFilteredEntries(), state.sortMode);
       const hasActiveFilter = state.searchQuery.trim() || state.selectedContentTags.length || state.selectedFlavorTags.length;
       const priorityImageCount = getPriorityImageCount();
-
-      if (!state.loading && state.entries.length > 0) {
-        const total = state.entries.length;
-        const shown = filtered.length;
-        dom.resultsCount.textContent = shown === total ? `共 ${total} 个条目` : `筛选出 ${shown} / ${total} 个条目`;
-        dom.resultsCount.classList.add('visible');
-      } else {
-        dom.resultsCount.classList.remove('visible');
-      }
 
       if (!state.loading && state.entries.length > 0 && filtered.length === 0) {
         dom.cardGrid.innerHTML = '';
