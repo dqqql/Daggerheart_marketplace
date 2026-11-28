@@ -1089,6 +1089,37 @@
       }
     }
 
+    /* ── Toolbar actions ── */
+    .toolbar .toolbar-action {
+      height: 52px;
+      background: var(--rule-strong);
+      color: var(--bg-deepest);
+      border: none;
+      border-right: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+    }
+    .toolbar .toolbar-action:last-child { border-right: none; }
+    .toolbar .toolbar-action:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .toolbar .btn--subscribe {
+      background: transparent;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .toolbar .btn--subscribe:hover {
+      background: var(--bg-deep);
+      color: var(--accent);
+    }
+
     /* ══════════════════════════════════════════
        Narrow Nav — 视口不够宽时，导航切换为左贴边窄轨
        ══════════════════════════════════════════ */
@@ -1145,7 +1176,7 @@
        ══════════════════════════════════════════ */
     @media (max-width: 640px) {
       .app {
-        padding: 0 12px 48px;
+        padding: 0 12px 48px 60px;
       }
       .hero {
         padding: 24px 0 18px;
@@ -1187,16 +1218,18 @@
       .section-nav { width: 46px; }
       .section-nav-link { font-size: 11px; padding: 10px 2px; min-height: 38px; }
       .card-grid {
-        padding-left: 48px;
+        padding-left: 0;
         gap: 20px;
         grid-template-columns: minmax(0, 1fr);
         margin-top: 16px;
       }
       .card-grid[aria-busy="true"] { min-height: 620px; }
+      /* Estimated offscreen card heights otherwise shift anchor targets on narrow screens. */
+      .card { content-visibility: visible; }
       .section-header {
         font-size: 19px;
         margin-top: 24px;
-        scroll-margin-top: 100px;
+        scroll-margin-top: calc(var(--sticky-toolbar-height, 164px) + 16px);
       }
       .modal {
         width: 95vw;
@@ -1561,36 +1594,6 @@
       color: #ffffff;
     }
 
-    /* ── Toolbar actions ── */
-    .toolbar .toolbar-action {
-      height: 52px;
-      background: var(--rule-strong);
-      color: var(--bg-deepest);
-      border: none;
-      border-right: 1px solid var(--rule);
-      border-radius: 0;
-      padding: 0 18px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: var(--font-body);
-      cursor: pointer;
-      transition: background var(--transition-fast), color var(--transition-fast);
-      white-space: nowrap;
-    }
-    .toolbar .toolbar-action:last-child { border-right: none; }
-    .toolbar .toolbar-action:hover {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .toolbar .btn--subscribe {
-      background: transparent;
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-    .toolbar .btn--subscribe:hover {
-      background: var(--bg-deep);
-      color: var(--accent);
-    }
   </style>
 </head>
 <body>
@@ -2327,6 +2330,19 @@
 
     /* ── 分区导航：滚动高亮当前分区 ── */
     let activeNavTicking = false;
+    // The mobile toolbar can wrap when local submissions or larger fonts are present.
+    const stickyToolbar = document.querySelector('.toolbar');
+    function updateToolbarHeight() {
+      document.documentElement.style.setProperty(
+        '--sticky-toolbar-height', stickyToolbar.getBoundingClientRect().height + 'px'
+      );
+    }
+    updateToolbarHeight();
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateToolbarHeight).observe(stickyToolbar);
+    }
+    window.addEventListener('resize', updateToolbarHeight);
+
     function updateActiveNavSection() {
       const links = document.querySelectorAll('.section-nav-link');
       const headers = document.querySelectorAll('.section-header');
